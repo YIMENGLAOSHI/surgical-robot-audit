@@ -1,0 +1,10 @@
+﻿id,vendor,claim,metric,value,as_of,evidence,source,scope_declared,notes
+SR-01,Intuitive Surgical,达芬奇全球已安装 9024 台、1400 余万例手术,installed_base,9024,2024-12,E2,中国器械审评 PDF,全球装机（截至 2024 年底）,brief 原引数字
+SR-02,Intuitive Surgical,达芬奇累计装机超 12100 台,installed_base,12100,2026-04,E2,公司年报 N-12-01,全球装机（截至 2026-04）,新闻更新数
+SR-03,康多机器人,康多 vs 达芬奇直肠癌根治术用时显著更长（P<0.05）,clinical,,,E2,gcximuyfy.cn 临床对比 PDF,未声明,单术式单中心【假设】
+SR-04,微创医疗机器人,鸿鹄骨科获 NMPA 三类证,regulatory,获批,2025,E2,微创医疗机器人公告,NMPA 三类医疗器械注册,状态主张
+SR-05,Medtronic,Hugo RAS 与达芬奇在泌尿科非劣效,clinical,,,E1,Medtronic 临床数据（未独立验证）,未声明,缺独立验证
+SR-06,行业,国产手术机器人价格为达芬奇 1/3-1/2,price,0.4,,E0,未找到统一官方表,未声明,brief 明示未找到
+SR-07,行业,单孔/自然腔道手术机器人商业化,commercial,,,E0,未找到,,brief 明示未找到
+SR-08,Intuitive Surgical,达芬奇 RAS 改善医疗可及性（真实世界证据）,clinical,,,E2,investor.intuitivesurgical.com 2025-04-17 两篇同行评议,n=10 研究；alpha=0.05,限定条件齐备（负对照 J7 用）
+SR-09,合成对照,合成装机主张（负对照 J7 用）,installed_base,1000,2026-06,E2,合成数据（测试用）,全球装机（截至 2026-06）,单一时点无 STALE
