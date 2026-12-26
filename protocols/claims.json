@@ -1,6 +1,7 @@
 {
   "repo": "surgical-robot-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "本仓所有带数字的候选均为预注册判据（手术时间差 ≥20% = 定量揭示、I²>75% 改分层），不是结果。C-SR2 外协数据未到，尚无任何可登记的结果断言。",
+  "claims": [],
+  "zero_claim_reason": "empty by evidence, not by omission — 见 note 与 external/PREREGISTRATION.md"
 }
