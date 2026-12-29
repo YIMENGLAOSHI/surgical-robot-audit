@@ -1,7 +1,34 @@
 {
   "repo": "surgical-robot-audit",
   "protocols_version": "v0.4.2",
-  "note": "本仓带数字的候选分两类：预注册判据（手术时间差 ≥20% = 定量揭示、I²>75% 改分层），以及审计引擎的自检基准值（tau²=7、I²=87.5%、se=2，见 docs/审计方法.md:28 与 README.md:23，是把手算已知答案喂给引擎的单元测试期望值）。前者不是结果；后者是工具正确性证据，不是被审计对象的数据——登记进 claims.json 会把手算基准当成审计结论。C-SR2 外协数据未到，尚无可登记的业务结果断言。",
-  "claims": [],
-  "zero_claim_reason": "empty by evidence, not by omission — 候选已逐条核对：预注册判据不是结果，引擎自检基准值不是业务结论；见 note 与 external/PREREGISTRATION.md"
+  "note": "本仓 claims.json 此前为空，理由写的是「候选已逐条核对」。那句话在其覆盖范围内是对的——预注册判据与引擎自检基准值都不是结果——但当时的候选清单本身残缺：claim_scan v0.8.1 不识别量级信号（万/台/颗/Wh-per-kg），达芬奇装机量这类数字根本没进候选，核对的是一份不完整列表。v0.8.2 补上量级信号后，README:19 与 docs/RESULTS.md:11-12 的装机量时效判定成为候选，登记为 quant_claim。",
+  "claims": [
+    {
+      "id": "davinci-installed-base-9024-stale",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-04",
+      "source_date_precision": "month",
+      "source_date_note": "公司年报口径截至 2026-04，年报只公开到月份，无日级出处，不补日",
+      "value": 12100,
+      "unit": "台（全球装机，公司年报口径；旧值 9024 台 as_of 2024-12 已 STALE）",
+      "reconciled": true,
+      "derivation": "同一指标两个时点：SR-01 9024 台（as_of 2024-12，中国器械审评 PDF，E2）与 SR-02 超 12100 台（as_of 2026-04，公司年报 N-12-01，E2）相差 16 个月，后者为新口径。按 J5 判为时效演化而非两来源冲突；旧值不得当当前值引用。",
+      "can_be_quoted": false
+    },
+    {
+      "id": "davinci-cumulative-procedures-14m",
+      "kind": "quant_claim",
+      "evidence": "ledger/claims.csv",
+      "source_date": "2024-12",
+      "source_date_precision": "month",
+      "source_date_note": "与 SR-01 同源同 as_of，出处只到月份",
+      "value": 1400,
+      "unit": "万例（累计手术量；原文「1400 余万例」为下界表述，非精确值）",
+      "reconciled": false,
+      "can_be_quoted": false,
+      "derivation": "SR-01 同一行第二个数字，来源与装机数相同（中国器械审评 PDF，E2，as_of 2024-12）。无独立来源可对照，故 reconciled=false；同一个 as_of 已两年前，时效风险与装机数相同，不得当现行值引用。"
+    }
+  ],
+  "unregistered_note": "预注册判据（手术时间差 ≥20% 才算定量揭示、I²>75% 改分层）与审计引擎自检基准值（tau²=7、I²=87.5%、se=2，见 docs/审计方法.md 与 README.md）不登记：前者是阈值不是结果，后者是工具正确性证据，不是被审计对象的数据。C-SR2 外协数据仍未到，Meta 合并结论仍是 EXTERNAL_NOT_RUN。"
 }
