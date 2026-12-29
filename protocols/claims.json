@@ -1,7 +1,7 @@
 {
   "repo": "surgical-robot-audit",
   "protocols_version": "v0.4.2",
-  "note": "本仓所有带数字的候选均为预注册判据（手术时间差 ≥20% = 定量揭示、I²>75% 改分层），不是结果。C-SR2 外协数据未到，尚无任何可登记的结果断言。",
+  "note": "本仓带数字的候选分两类：预注册判据（手术时间差 ≥20% = 定量揭示、I²>75% 改分层），以及审计引擎的自检基准值（tau²=7、I²=87.5%、se=2，见 docs/审计方法.md:28 与 README.md:23，是把手算已知答案喂给引擎的单元测试期望值）。前者不是结果；后者是工具正确性证据，不是被审计对象的数据——登记进 claims.json 会把手算基准当成审计结论。C-SR2 外协数据未到，尚无可登记的业务结果断言。",
   "claims": [],
-  "zero_claim_reason": "empty by evidence, not by omission — 见 note 与 external/PREREGISTRATION.md"
+  "zero_claim_reason": "empty by evidence, not by omission — 候选已逐条核对：预注册判据不是结果，引擎自检基准值不是业务结论；见 note 与 external/PREREGISTRATION.md"
 }
