@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,22 +16,27 @@
 
 ## 扫描范围
 
-本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 8 条量化表述候选
-（Markdown 8 条，台账 0 条）。
+本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 13 条量化表述候选
+（Markdown 11 条，台账 2 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
 
 | 位置 | 来源 | 建议 kind | 信号 | 摘录 |
 |---|---|---|---|---|
+| `README.md:19` | Markdown | stat_test | magnitude | - **达芬奇装机 9024 台已 STALE**（2026-04 年报口径 >12100 台）。 |
 | `README.md:23` | Markdown | stat_test | pct | - Meta 引擎就绪（J1 负对照 / J2 手算已知答案 tau²=7、I²=87.5%）； |
 | `README.md:24` | Markdown | stat_test | pct | 真实文献合并（判据：手术时间差 ≥20%）待 C-SR2 外协数据。 |
+| `docs/RESULTS.md:12` | Markdown | stat_test | magnitude | **12100 台**，旧数字不得当当前值引用（J5 命中）。 |
 | `docs/RESULTS.md:19` | Markdown | stat_test | pct | 真实文献合并（立项书判据：手术时间差 ≥20% = 定量揭示）留待 |
 | `docs/审计方法.md:28` | Markdown | stat_test | pct | \| J2 \| 手算已知答案（effect 0/4, var 1/1）：合并=2、tau²=7、I²=87.5%、se=2 \| PASS \| |
 | `docs/审计方法.md:37` | Markdown | stat_test | pct | 修正测试期望值为 tau²=7/I²=87.5%；引擎实现未动。 |
+| `external/BUDGET.md:10` | Markdown | stat_test | magnitude | 零硬件。无机构数据库账号时判 EXTERNAL_NOT_RUN，保留 C-SR1 台账结论。 |
 | `external/METHOD.md:8` | Markdown | stat_test | pct | 5. **偏倚**：漏斗图 + Egger（E-J4）。双人独立提取（分差 >10% 仲裁）。 |
 | `external/PREREGISTRATION.md:14` | Markdown | stat_test | pct | \| E-J1 \| 手术时间合并效应（国产-达芬奇）\| 相对差 ≥20% = 定量揭示；<20% = 不支持差异主张 \| |
 | `external/PREREGISTRATION.md:16` | Markdown | stat_test | pct | \| E-J3 \| 异质性 \| I²>75% 时不做合并结论，改报分层（术式/中心） \| |
+| `ledger/claims.csv:2` | 台账 | stat_test | magnitude | 达芬奇全球已安装 9024 台、1400 余万例手术 |
+| `ledger/claims.csv:3` | 台账 | stat_test | magnitude | 达芬奇累计装机超 12100 台 |
 
 
 ## 怎么处理每一条
@@ -67,5 +76,5 @@
 
 ## 当前状态
 
-8 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+13 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
